@@ -9,26 +9,26 @@ for dir in src tests examples vendor; do
 done
 
 if [ -z "$roots" ]; then
-  echo "no Oreslang source roots found" >&2
+  echo "no AttoLang source roots found" >&2
   exit 1
 fi
 
-files="$(find $roots -type f -name '*.ores' -print | sort)"
+files="$(find $roots -type f \( -name '*.atto' -o -name '*.ores' \) -print | sort)"
 if [ -z "$files" ]; then
-  echo "no .ores source files found" >&2
+  echo "no .atto or .ores source files found" >&2
   exit 1
 fi
 
 failed=0
 
-# Ordinary Oreslang source is pointer-free. Reject unary/type borrow/address
+# Ordinary AttoLang source is pointer-free. Reject unary/type borrow/address
 # spellings without rejecting the legitimate binary bitwise '&' operator.
 pointer_ampersands="$(
   grep -nHE '(^|[(:,=\[])\s*&\s*(mut\s+)?[A-Za-z_(]|return\s+&\s*(mut\s+)?[A-Za-z_(]|(->|:)\s*&\s*(mut\s+)?[A-Za-z_]' $files \
     || true
 )"
 if [ -n "$pointer_ampersands" ]; then
-  echo "error: pointer/borrow-style '&' syntax found in Oreslang source" >&2
+  echo "error: pointer/borrow-style '&' syntax found in AttoLang source" >&2
   echo "$pointer_ampersands" >&2
   failed=1
 fi
@@ -40,7 +40,7 @@ pointer_stars="$(
     || true
 )"
 if [ -n "$pointer_stars" ]; then
-  echo "error: unary/raw-pointer '*' syntax found in Oreslang source" >&2
+  echo "error: unary/raw-pointer '*' syntax found in AttoLang source" >&2
   echo "$pointer_stars" >&2
   failed=1
 fi
@@ -92,4 +92,4 @@ if [ "$failed" -ne 0 ]; then
   exit 1
 fi
 
-echo "Oreslang source invariants OK"
+echo "AttoLang source invariants OK"
