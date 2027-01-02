@@ -14,7 +14,7 @@ end
 fnc batch_float_count(List<float> input): int {
   let int n = 0;
   for const value of input do
-    n = n + 1;
+    set n <- n + 1;
   done
   return n;
 }
@@ -22,7 +22,7 @@ fnc batch_float_count(List<float> input): int {
 fnc batch_int_count(List<int> input): int {
   let int n = 0;
   for const value of input do
-    n = n + 1;
+    set n <- n + 1;
   done
   return n;
 }
@@ -59,23 +59,23 @@ pub fnc compact_valid_f64_into(
       if !batch_finite(value); do
         return Err("selected value must be finite");
       fi
-      needed = needed + 1;
+      set needed <- needed + 1;
     fi
-    i = i + 1;
+    set i <- i + 1;
   done
   if needed > capacity; do
     return Err("batch destination capacity exceeded");
   fi
 
-  i = 0;
+  set i <- 0;
   let int write_index = 0;
   for const value of column.values do
     if column.valid[i]; do
       values_out[write_index] = value;
       source_rows_out[write_index] = i;
-      write_index = write_index + 1;
+      set write_index <- write_index + 1;
     fi
-    i = i + 1;
+    set i <- i + 1;
   done
   return Ok(new DenseBatchF64(values_out, source_rows_out, write_index));
 }
@@ -188,7 +188,7 @@ pub fnc compact_supervised_f64_into(
       if needed >= capacity; do
         return Err("supervised destination capacity exceeded");
       fi
-      needed = needed + 1;
+      set needed <- needed + 1;
     fi
   done
 
@@ -198,7 +198,7 @@ pub fnc compact_supervised_f64_into(
       features_out[out] = feature.values[row];
       targets_out[out] = target.values[row];
       source_rows_out[out] = row;
-      out = out + 1;
+      set out <- out + 1;
     fi
   done
   return Ok(new DenseSupervisedBatchF64(

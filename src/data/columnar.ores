@@ -14,11 +14,11 @@ pub fnc validate_float_column(FloatColumn column): Result<bool, String> {
   let int validity_count = 0;
 
   for const value of column.values do
-    value_count = value_count + 1;
+    set value_count <- value_count + 1;
   done
 
   for const valid of column.valid do
-    validity_count = validity_count + 1;
+    set validity_count <- validity_count + 1;
   done
 
   if value_count != validity_count; do
@@ -41,7 +41,7 @@ pub fnc validate_float_frame(FloatFrame frame): Result<bool, String> {
 
     let int column_count = 0;
     for const value of column.values do
-      column_count = column_count + 1;
+      set column_count <- column_count + 1;
     done
 
     if column_count != frame.row_count; do
@@ -63,9 +63,9 @@ pub fnc column_sum(FloatColumn column): Result<float, String> {
 
   for const value of column.values do
     if column.valid[i]; do
-      total = total + value;
+      set total <- total + value;
     fi
-    i = i + 1;
+    set i <- i + 1;
   done
 
   return Ok(total);
@@ -83,10 +83,10 @@ pub fnc column_mean(FloatColumn column): Result<float, String> {
 
   for const value of column.values do
     if column.valid[i]; do
-      total = total + value;
-      count = count + 1.0;
+      set total <- total + value;
+      set count <- count + 1.0;
     fi
-    i = i + 1;
+    set i <- i + 1;
   done
 
   if count == 0.0; do

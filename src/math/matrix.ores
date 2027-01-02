@@ -7,7 +7,7 @@ end
 fnc count_values(List<float> values): int {
   let int count = 0;
   for const value of values do
-    count = count + 1;
+    set count <- count + 1;
   done
   return count;
 }
@@ -105,12 +105,12 @@ pub fnc matvec_into(
       fi
 
       val int index = (row * matrix.cols) + col;
-      total = total + (matrix.values[index] * vector[col]);
-      col = col + 1;
+      set total <- total + (matrix.values[index] * vector[col]);
+      set col <- col + 1;
     }
 
     output[row] = total;
-    row = row + 1;
+    set row <- row + 1;
   }
 
   return Ok(output);

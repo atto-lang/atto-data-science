@@ -34,7 +34,7 @@ end
 fnc count_float_values(List<float> values): int {
   let int count = 0;
   for const value of values do
-    count = count + 1;
+    set count <- count + 1;
   done
   return count;
 }
@@ -42,7 +42,7 @@ fnc count_float_values(List<float> values): int {
 fnc count_int_values(List<int> values): int {
   let int count = 0;
   for const value of values do
-    count = count + 1;
+    set count <- count + 1;
   done
   return count;
 }
@@ -110,7 +110,7 @@ pub fnc validate_token_embedding_batch(
 
   let int mask_count = 0;
   for const valid of batch.attention_mask do
-    mask_count = mask_count + 1;
+    set mask_count <- mask_count + 1;
   done
 
   if mask_count != batch.rows * batch.tokens_per_row; do
@@ -155,7 +155,7 @@ pub fnc mean_pool_token_embeddings_into(
         break;
       fi
       output[output_base + clear_col] = 0.0;
-      clear_col = clear_col + 1;
+      set clear_col <- clear_col + 1;
     }
 
     let float active_tokens = 0.0;
@@ -167,7 +167,7 @@ pub fnc mean_pool_token_embeddings_into(
 
       val int token_mask_index = (row * batch.tokens_per_row) + token;
       if batch.attention_mask[token_mask_index]; do
-        active_tokens = active_tokens + 1.0;
+        set active_tokens <- active_tokens + 1.0;
         val int token_base =
           ((row * batch.tokens_per_row) + token) * batch.dimensions;
 
@@ -178,11 +178,11 @@ pub fnc mean_pool_token_embeddings_into(
           fi
           output[output_base + col] =
             output[output_base + col] + batch.values[token_base + col];
-          col = col + 1;
+          set col <- col + 1;
         }
       fi
 
-      token = token + 1;
+      set token <- token + 1;
     }
 
     if active_tokens == 0.0; do
@@ -197,8 +197,8 @@ pub fnc mean_pool_token_embeddings_into(
           break;
         fi
         val float value = output[output_base + norm_col];
-        squared_norm = squared_norm + (value * value);
-        norm_col = norm_col + 1;
+        set squared_norm <- squared_norm + (value * value);
+        set norm_col <- norm_col + 1;
       }
 
       val Result<float, String> norm_result = sqrt(squared_norm);
@@ -217,7 +217,7 @@ pub fnc mean_pool_token_embeddings_into(
         fi
         output[output_base + write_col] =
           output[output_base + write_col] / norm;
-        write_col = write_col + 1;
+        set write_col <- write_col + 1;
       }
     else
       val float divisor = active_tokens;
@@ -228,11 +228,11 @@ pub fnc mean_pool_token_embeddings_into(
         fi
         output[output_base + write_col] =
           output[output_base + write_col] / divisor;
-        write_col = write_col + 1;
+        set write_col <- write_col + 1;
       }
     fi
 
-    row = row + 1;
+    set row <- row + 1;
   }
 
   return Ok(output);
@@ -267,8 +267,8 @@ pub fnc normalize_embedding_rows_into(
 
       val int index = (row * batch.dimensions) + col;
       val float value = batch.values[index];
-      squared_norm = squared_norm + (value * value);
-      col = col + 1;
+      set squared_norm <- squared_norm + (value * value);
+      set col <- col + 1;
     }
 
     val Result<float, String> norm_result = sqrt(squared_norm);
@@ -289,10 +289,10 @@ pub fnc normalize_embedding_rows_into(
 
       val int index = (row * batch.dimensions) + write_col;
       output[index] = batch.values[index] / norm;
-      write_col = write_col + 1;
+      set write_col <- write_col + 1;
     }
 
-    row = row + 1;
+    set row <- row + 1;
   }
 
   return Ok(output);
@@ -355,15 +355,15 @@ pub fnc dot_similarity_into(
 
         val int query_index = (query_row * queries.dimensions) + col;
         val int corpus_index = (corpus_row * corpus.dimensions) + col;
-        total = total + (queries.values[query_index] * corpus.values[corpus_index]);
-        col = col + 1;
+        set total <- total + (queries.values[query_index] * corpus.values[corpus_index]);
+        set col <- col + 1;
       }
 
       output[(query_row * corpus.rows) + corpus_row] = total;
-      corpus_row = corpus_row + 1;
+      set corpus_row <- corpus_row + 1;
     }
 
-    query_row = query_row + 1;
+    set query_row <- query_row + 1;
   }
 
   return Ok(output);
@@ -420,10 +420,10 @@ pub fnc cosine_similarity_into(
         val float query_value = queries.values[query_index];
         val float corpus_value = corpus.values[corpus_index];
 
-        dot_value = dot_value + (query_value * corpus_value);
-        query_squared = query_squared + (query_value * query_value);
-        corpus_squared = corpus_squared + (corpus_value * corpus_value);
-        col = col + 1;
+        set dot_value <- dot_value + (query_value * corpus_value);
+        set query_squared <- query_squared + (query_value * query_value);
+        set corpus_squared <- corpus_squared + (corpus_value * corpus_value);
+        set col <- col + 1;
       }
 
       val Result<float, String> query_norm_result = sqrt(query_squared);
@@ -449,10 +449,10 @@ pub fnc cosine_similarity_into(
       output[(query_row * corpus.rows) + corpus_row] =
         dot_value / (query_norm * corpus_norm);
 
-      corpus_row = corpus_row + 1;
+      set corpus_row <- corpus_row + 1;
     }
 
-    query_row = query_row + 1;
+    set query_row <- query_row + 1;
   }
 
   return Ok(output);
@@ -504,15 +504,15 @@ pub fnc squared_l2_distance_into(
         val int query_index = (query_row * queries.dimensions) + col;
         val int corpus_index = (corpus_row * corpus.dimensions) + col;
         val float delta = queries.values[query_index] - corpus.values[corpus_index];
-        total = total + (delta * delta);
-        col = col + 1;
+        set total <- total + (delta * delta);
+        set col <- col + 1;
       }
 
       output[(query_row * corpus.rows) + corpus_row] = total;
-      corpus_row = corpus_row + 1;
+      set corpus_row <- corpus_row + 1;
     }
 
-    query_row = query_row + 1;
+    set query_row <- query_row + 1;
   }
 
   return Ok(output);
@@ -534,7 +534,7 @@ fnc selected_in_prefix(
       return true;
     fi
 
-    i = i + 1;
+    set i <- i + 1;
   }
 
   return false;
@@ -602,18 +602,18 @@ pub fnc top_k_indices_into(
           val float score = scores[(row * cols) + candidate];
 
           if !seen; do
-            seen = true;
-            best_index = candidate;
-            best_score = score;
+            set seen <- true;
+            set best_index <- candidate;
+            set best_score <- score;
           else
             if score > best_score; do
-              best_index = candidate;
-              best_score = score;
+              set best_index <- candidate;
+              set best_score <- score;
             fi
           fi
         fi
 
-        candidate = candidate + 1;
+        set candidate <- candidate + 1;
       }
 
       if !seen; do
@@ -621,10 +621,10 @@ pub fnc top_k_indices_into(
       fi
 
       output_indices[row_base + rank] = best_index;
-      rank = rank + 1;
+      set rank <- rank + 1;
     }
 
-    row = row + 1;
+    set row <- row + 1;
   }
 
   return Ok(output_indices);
@@ -691,8 +691,8 @@ pub fnc top_k_dot_into(
 
         val int query_index = (query_row * queries.dimensions) + col;
         val int corpus_index = (corpus_row * corpus.dimensions) + col;
-        score = score + (queries.values[query_index] * corpus.values[corpus_index]);
-        col = col + 1;
+        set score <- score + (queries.values[query_index] * corpus.values[corpus_index]);
+        set col <- col + 1;
       }
 
       let int insertion = filled;
@@ -703,17 +703,17 @@ pub fnc top_k_dot_into(
         fi
 
         if score > top_scores[output_base + scan]; do
-          insertion = scan;
+          set insertion <- scan;
           break;
         fi
 
-        scan = scan + 1;
+        set scan <- scan + 1;
       }
 
       if insertion < k; do
         let int shift = filled;
         if shift >= k; do
-          shift = k - 1;
+          set shift <- k - 1;
         fi
 
         loop {
@@ -723,21 +723,21 @@ pub fnc top_k_dot_into(
 
           top_scores[output_base + shift] = top_scores[output_base + shift - 1];
           top_indices[output_base + shift] = top_indices[output_base + shift - 1];
-          shift = shift - 1;
+          set shift <- shift - 1;
         }
 
         top_scores[output_base + insertion] = score;
         top_indices[output_base + insertion] = corpus_row;
 
         if filled < k; do
-          filled = filled + 1;
+          set filled <- filled + 1;
         fi
       fi
 
-      corpus_row = corpus_row + 1;
+      set corpus_row <- corpus_row + 1;
     }
 
-    query_row = query_row + 1;
+    set query_row <- query_row + 1;
   }
 
   return Ok(true);
