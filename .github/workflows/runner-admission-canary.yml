@@ -10,7 +10,7 @@ permissions: {}
 
 jobs:
   admission-canary:
-    if: github.repository == 'ores-truffle-oreslang/oreslang-data-science'
+    if: github.repository == 'atto-lang/atto-data-science'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
