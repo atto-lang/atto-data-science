@@ -21,7 +21,7 @@ end
 fnc count_values(List<float> values): int {
   let int count = 0;
   for const value of values do
-    count = count + 1;
+    set count <- count + 1;
   done
   return count;
 }
@@ -83,7 +83,7 @@ pub fnc squared_magnitude_into(
     val float y = points.y[i];
     val float z = points.z[i];
     output[i] = (x * x) + (y * y) + (z * z);
-    i = i + 1;
+    set i <- i + 1;
   done
 
   return Ok(output);
@@ -102,8 +102,8 @@ pub fnc kinetic_energy(ParticleSetF64 particles): Result<float, String> {
     val float vy = particles.vy[i];
     val float vz = particles.vz[i];
     val float mass = particles.mass[i];
-    energy = energy + (0.5 * mass * ((vx * vx) + (vy * vy) + (vz * vz)));
-    i = i + 1;
+    set energy <- energy + (0.5 * mass * ((vx * vx) + (vy * vy) + (vz * vz)));
+    set i <- i + 1;
   done
 
   return Ok(energy);

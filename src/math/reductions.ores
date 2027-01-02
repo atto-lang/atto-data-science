@@ -4,7 +4,7 @@
 pub fnc sum(List<float> values): float {
   let float total = 0.0;
   for const value of values do
-    total = total + value;
+    set total <- total + value;
   done
   return total;
 }
@@ -12,7 +12,7 @@ pub fnc sum(List<float> values): float {
 pub fnc sum_squares(List<float> values): float {
   let float total = 0.0;
   for const value of values do
-    total = total + (value * value);
+    set total <- total + (value * value);
   done
   return total;
 }
@@ -25,11 +25,11 @@ pub fnc dot(
   let int right_count = 0;
 
   for const value of left do
-    left_count = left_count + 1;
+    set left_count <- left_count + 1;
   done
 
   for const value of right do
-    right_count = right_count + 1;
+    set right_count <- right_count + 1;
   done
 
   if left_count != right_count; do
@@ -39,8 +39,8 @@ pub fnc dot(
   let float total = 0.0;
   let int i = 0;
   for const value of left do
-    total = total + (value * right[i]);
-    i = i + 1;
+    set total <- total + (value * right[i]);
+    set i <- i + 1;
   done
 
   return Ok(total);
@@ -51,8 +51,8 @@ pub fnc mean(List<float> values): Result<float, String> {
   let float average = 0.0;
 
   for const value of values do
-    count = count + 1.0;
-    average = average + ((value - average) / count);
+    set count <- count + 1.0;
+    set average <- average + ((value - average) / count);
   done
 
   if count == 0.0; do
@@ -70,11 +70,11 @@ pub fnc variance_population(
   let float m2 = 0.0;
 
   for const value of values do
-    count = count + 1.0;
+    set count <- count + 1.0;
     val float delta = value - average;
-    average = average + (delta / count);
+    set average <- average + (delta / count);
     val float delta2 = value - average;
-    m2 = m2 + (delta * delta2);
+    set m2 <- m2 + (delta * delta2);
   done
 
   if count == 0.0; do
@@ -92,11 +92,11 @@ pub fnc variance_sample(
   let float m2 = 0.0;
 
   for const value of values do
-    count = count + 1.0;
+    set count <- count + 1.0;
     val float delta = value - average;
-    average = average + (delta / count);
+    set average <- average + (delta / count);
     val float delta2 = value - average;
-    m2 = m2 + (delta * delta2);
+    set m2 <- m2 + (delta * delta2);
   done
 
   if count < 2.0; do
@@ -112,11 +112,11 @@ pub fnc minimum(List<float> values): Result<float, String> {
 
   for const value of values do
     if !seen; do
-      current = value;
-      seen = true;
+      set current <- value;
+      set seen <- true;
     else
       if value < current; do
-        current = value;
+        set current <- value;
       fi
     fi
   done
@@ -134,11 +134,11 @@ pub fnc maximum(List<float> values): Result<float, String> {
 
   for const value of values do
     if !seen; do
-      current = value;
-      seen = true;
+      set current <- value;
+      set seen <- true;
     else
       if value > current; do
-        current = value;
+        set current <- value;
       fi
     fi
   done

@@ -15,7 +15,7 @@ end
 fnc count_float_values(List<float> values): int {
   let int count = 0;
   for const value of values do
-    count = count + 1;
+    set count <- count + 1;
   done
   return count;
 }
@@ -50,7 +50,7 @@ pub fnc filter_values_into(
   for const value of input do
     if predicate(value); do
       output[write_index] = value;
-      write_index = write_index + 1;
+      set write_index <- write_index + 1;
     fi
   done
 

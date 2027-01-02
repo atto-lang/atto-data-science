@@ -44,7 +44,7 @@ pub fnc sqrt(float value): Result<float, String> {
 
   let float estimate = value;
   if estimate < 1.0; do
-    estimate = 1.0;
+    set estimate <- 1.0;
   fi
 
   let int i = 0;
@@ -52,8 +52,8 @@ pub fnc sqrt(float value): Result<float, String> {
     if i >= 32; do
       break;
     fi
-    estimate = 0.5 * (estimate + (value / estimate));
-    i = i + 1;
+    set estimate <- 0.5 * (estimate + (value / estimate));
+    set i <- i + 1;
   }
 
   return Ok(estimate);

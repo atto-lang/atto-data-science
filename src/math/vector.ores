@@ -6,7 +6,7 @@ type FloatMapper = (float) => float;
 fnc count_values(List<float> values): int {
   let int count = 0;
   for const value of values do
-    count = count + 1;
+    set count <- count + 1;
   done
   return count;
 }
@@ -35,11 +35,11 @@ pub fnc add(
   let int right_count = 0;
 
   for const value of left do
-    left_count = left_count + 1;
+    set left_count <- left_count + 1;
   done
 
   for const value of right do
-    right_count = right_count + 1;
+    set right_count <- right_count + 1;
   done
 
   if left_count != right_count; do
@@ -61,11 +61,11 @@ pub fnc hadamard(
   let int right_count = 0;
 
   for const value of left do
-    left_count = left_count + 1;
+    set left_count <- left_count + 1;
   done
 
   for const value of right do
-    right_count = right_count + 1;
+    set right_count <- right_count + 1;
   done
 
   if left_count != right_count; do
@@ -89,11 +89,11 @@ pub fnc axpy(
   let int y_count = 0;
 
   for const value of x do
-    x_count = x_count + 1;
+    set x_count <- x_count + 1;
   done
 
   for const value of y do
-    y_count = y_count + 1;
+    set y_count <- y_count + 1;
   done
 
   if x_count != y_count; do
