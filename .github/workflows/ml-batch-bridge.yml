@@ -2,10 +2,13 @@ name: Data ML batch bridge (host-only)
 on:
   pull_request:
     paths:
+      - "src/pipeline/ml_batch_bridge.atto"
       - "src/pipeline/ml_batch_bridge.ores"
+      - "examples/nullable_ml_batch_scatter.atto"
       - "examples/nullable_ml_batch_scatter.ores"
       - "tests/ml_batch_bridge_oracle.test.mjs"
       - "tests/ml_supervised_batch_oracle.test.mjs"
+      - "examples/supervised_ml_batch.atto"
       - "examples/supervised_ml_batch.ores"
       - "scripts/verify-ml-data-bridge-guest.sh"
       - "docs/ML_BATCH_PIPELINE_V1.md"

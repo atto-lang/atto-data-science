@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Pin the compiled classes and every Maven runtime dependency across the three
+# verifier invocations. Keep the guest working directory and streams intact.
+set -euo pipefail
+cd_before="$PWD"
+cd "$RUNNER_TEMP"
+printf '%s  compiler.sha256\n' "$COMPILER_MANIFEST_SHA256" | sha256sum -c - >/dev/null
+sha256sum -c compiler.sha256 >/dev/null
+classpath="$RUNNER_TEMP/compiler.jar:$(cat classpath)"
+cd "$cd_before"
+exec "$JAVA_HOME/bin/java" --enable-native-access=ALL-UNNAMED \
+  --sun-misc-unsafe-memory-access=allow -Dpolyglot.engine.WarnInterpreterOnly=false \
+  -cp "$classpath" dev.oreslang.launcher.OresMain "$@"
